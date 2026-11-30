@@ -1,4 +1,4 @@
-# spatial_ui
+# spatial-ui
 
 Release candidate **0.1.1**: Native forms, ASGI/live transport and queryable tables with revision-checked cell drafts.
 [Published versions and main development](https://github.com/orgs/wispsy/projects/31) are tracked separately.
