@@ -48,7 +48,7 @@ from pathlib import Path
 import spatial_ui
 assert Path(spatial_ui.__file__).is_relative_to(Path(sys.prefix))
 suite = unittest.TestSuite(unittest.defaultTestLoader.discover(sys.argv[1], pattern=pattern)
-                          for pattern in ("test_live.py", "test_asgi.py", "test_table*.py"))
+                          for pattern in ("test_live.py", "test_asgi.py", "test_table*.py", "test_document.py"))
 result = unittest.TextTestRunner(verbosity=2).run(suite)
 assert result.wasSuccessful() and not result.skipped and result.testsRun >= 16
 assert not any(name in sys.modules for name in ("expose_api", "backpack_store", "enforce_type", "playwright"))
@@ -56,7 +56,7 @@ package = files("spatial_ui")
 receipt = {"python": platform.python_version(), "os": platform.system(), "tests": result.testsRun,
            "skipped": len(result.skipped), "failures": len(result.failures), "errors": len(result.errors),
            "module_sha256": {name: hashlib.sha256(package.joinpath(name).read_bytes()).hexdigest()
-                             for name in ("live.py", "resource_form.py", "static/live.js", "static/runtime.js")},
+                             for name in ("document.py", "live.py", "resource_form.py", "static/live.js", "static/runtime.js")},
            "asset": str(package.joinpath("static", "live.js"))}
 Path(sys.argv[2]).write_text(json.dumps(receipt), encoding="utf-8")
 """

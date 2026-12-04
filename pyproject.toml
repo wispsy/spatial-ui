@@ -1,6 +1,6 @@
 [project]
 name = "spatial-ui"
-version = "0.1.1"
+version = "0.2.0"
 description = "A Python spatial UI engine with square grids and t-string templates."
 readme = "README.md"
 license = "MIT"

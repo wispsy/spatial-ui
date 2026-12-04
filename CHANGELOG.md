@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0
+
+Add a document renderer for Python 3.14 t-strings. Authored document parts can
+provide layouts and reusable fragments with context-checked text, attributes,
+URLs and styles. Explicitly trusted HTML can be inserted as document content.
+
+
 ## 0.1.0 — 2026-10-15
 
 First public release of `spatial-ui`, a Python 3.14+ spatial UI engine under the
