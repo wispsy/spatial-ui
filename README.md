@@ -1,6 +1,16 @@
-# spatial-ui
+<table>
+  <tr>
+    <td><img src="https://raw.githubusercontent.com/wispsy/spatial-ui/main/docs/assets/spatial-ui-avatar.png" width="75" alt="" /></td>
+    <td>
+      <h1>spatial-ui</h1>
+      <a href="https://pypi.org/project/spatial-ui/"><img src="https://img.shields.io/pypi/v/spatial-ui" alt="PyPI" /></a>
+      <a href="https://pypi.org/project/spatial-ui/"><img src="https://img.shields.io/pypi/pyversions/spatial-ui" alt="Supported Python versions" /></a>
+    </td>
+  </tr>
+</table>
 
-Release candidate **0.1.1**: Native forms, ASGI/live transport and queryable tables with revision-checked cell drafts.
+Native forms, ASGI/live transport, and queryable tables with revision-checked
+cell drafts are available in [spatial-ui 0.2.0](https://pypi.org/project/spatial-ui/0.2.0/).
 [Published versions and main development](https://github.com/orgs/wispsy/projects/31) are tracked separately.
 
 [Read-only tables](docs/tables.md) render bounded detached pages with semantic
@@ -13,7 +23,7 @@ sessions with explicit origin and lifecycle ownership through `ASGIApp`.
 Hosting destination and deployment remain under HOST-01.
 
 A Python spatial UI engine with square logical grid units, relative placement,
-and Python 3.14 t-string templates. Version 0.1.0 is an early release under the
+and Python 3.14 t-string templates. The package is released under the
 [MIT license](LICENSE), with no third-party runtime dependencies.
 
 The first milestone includes a responsive dashboard with semantic HTML and Python
@@ -21,12 +31,12 @@ event handlers. See [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md) for the
 architecture, acceptance criteria, and later milestones. Issues and the GitHub
 Project track current work; pull requests record implementation and verification.
 
-## Try the dashboard
+## Quickstart
 
 Requires Python 3.14 or later.
 
 ```sh
-python -m pip install "spatial-ui==0.1.0"
+python -m pip install "spatial-ui==0.2.0"
 spatial-ui demo
 ```
 
@@ -176,14 +186,15 @@ reproducibility matters. See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## Development
 
-Requires Python 3.14 and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.14 and [uv](https://docs.astral.sh/uv/) for the locked
+reference checks. The native build uses Evok 0.8.0.
 
 ```sh
 uv sync --locked
 uv run spatial-ui --version
 uv run spatial-ui demo
 uv run python -m unittest discover -s tests -v
-uv build
+uvx --from "evok==0.8.0" ev build --backend declared
 ```
 
 Tests use the Python standard library. CI verifies Linux, macOS, and Windows
@@ -191,7 +202,7 @@ and installs both built distributions outside the checkout. To run the same
 distribution checks locally after building:
 
 ```sh
-uv run --locked python scripts/verify_distributions.py --tag v0.1.0
+uv run --locked python scripts/verify_distributions.py
 ```
 
 Publishing a GitHub release with a tag matching `v<package version>` runs

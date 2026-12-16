@@ -2,6 +2,7 @@
 name = "spatial-ui"
 version = "0.2.0"
 description = "A Python spatial UI engine with square grids and t-string templates."
+keywords = ["grid-layout", "ui-framework"]
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
@@ -28,8 +29,8 @@ Changelog = "https://github.com/wispsy/spatial-ui/blob/main/CHANGELOG.md"
 spatial-ui = "spatial_ui.cli:main"
 
 [build-system]
-requires = ["uv_build>=0.12.19,<0.13.0"]
-build-backend = "uv_build"
+requires = ["evok-build==0.2.0"]
+build-backend = "evok_build.backend"
 
 [dependency-groups]
 browser-tests = ["playwright==1.64.0"]
