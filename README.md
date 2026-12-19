@@ -3,8 +3,9 @@
     <td><img src="https://raw.githubusercontent.com/wispsy/spatial-ui/main/docs/assets/spatial-ui-avatar.png" width="75" alt="" /></td>
     <td>
       <h1>spatial-ui</h1>
-      <a href="https://pypi.org/project/spatial-ui/"><img src="https://img.shields.io/pypi/v/spatial-ui" alt="PyPI" /></a>
-      <a href="https://pypi.org/project/spatial-ui/"><img src="https://img.shields.io/pypi/pyversions/spatial-ui" alt="Supported Python versions" /></a>
+      <a href="https://github.com/wispsy/spatial-ui/actions/workflows/ci.yml"><img src="https://img.shields.io/badge/CI%20%F0%9F%8D%91-private-blue" alt="CI 🍑 | private" /></a>
+      <a href="https://pypi.org/project/spatial-ui/"><img src="https://img.shields.io/pypi/v/spatial-ui" alt="pypi | version" /></a>
+      <a href="#quickstart"><img src="https://img.shields.io/badge/python-3.14%2B-blue" alt="python | 3.14+" /></a>
     </td>
   </tr>
 </table>
@@ -13,12 +14,12 @@ Native forms, ASGI/live transport, and queryable tables with revision-checked
 cell drafts are available in [spatial-ui 0.2.0](https://pypi.org/project/spatial-ui/0.2.0/).
 [Published versions and main development](https://github.com/orgs/wispsy/projects/31) are tracked separately.
 
-[Read-only tables](docs/tables.md) render bounded detached pages with semantic
+[Read-only tables](https://github.com/wispsy/spatial-ui/blob/main/docs/tables.md) render bounded detached pages with semantic
 headers, escaped values and keyboard selection by stable row/column identity.
 The same session-owned browser can explicitly enable checked scalar cell edits
 with preserved drafts, revision conflicts and fresh-read recovery.
 
-The [native ASGI profile](docs/asgi.md) selects bounded, process-owned UI
+The [native ASGI profile](https://github.com/wispsy/spatial-ui/blob/main/docs/asgi.md) selects bounded, process-owned UI
 sessions with explicit origin and lifecycle ownership through `ASGIApp`.
 Hosting destination and deployment remain under HOST-01.
 
@@ -33,10 +34,13 @@ Project track current work; pull requests record implementation and verification
 
 ## Quickstart
 
+In a compatible [Evok](https://github.com/wispsy/evok) project, run
+`ev add spatial-ui` followed by `ev install`.
+
 Requires Python 3.14 or later.
 
 ```sh
-python -m pip install "spatial-ui==0.2.0"
+python -m pip install "spatial-ui==0.2.1"
 spatial-ui demo
 ```
 
@@ -162,13 +166,13 @@ stays in the DOM; typed form controls use the explicit boundary described below.
 for a keyed `on_form` form. Synchronous callbacks receive immutable `FormEvent`
 values and return `FormResult`; text and booleans are bounded and validation
 preserves drafts and focuses public field errors. See the
-[form contract](docs/form-events-v1.md).
+[form contract](https://github.com/wispsy/spatial-ui/blob/main/docs/form-events-v1.md).
 
 The optional `spatial_ui.rest` module provides a direct HTTP(S) transport and
 per-editor REST binding with checked revisions. `ResourceForm` from
 `spatial_ui.resource_form` supplies an explicit create/load/edit/delete workflow,
 refresh/merge and discard actions. It requires no API package in the UI process.
-The [REST profile](docs/rest-binding.md) records supported immutable development
+The [REST profile](https://github.com/wispsy/spatial-ui/blob/main/docs/rest-binding.md) records supported immutable development
 revisions, visibility, cancellation and session constraints. The published 0.1.0
 artifacts do not include these additions.
 
@@ -176,7 +180,7 @@ artifacts do not include these additions.
 same-origin browser snapshots. Import `LiveConfig` from `spatial_ui.live` and
 select the application's cookie verifier, API policies and WebSocket-capable
 ASGI host. Remote values appear beside preserved drafts; refresh/merge and
-checked writes remain explicit. See the [live profile](docs/live-binding.md).
+checked writes remain explicit. See the [live profile](https://github.com/wispsy/spatial-ui/blob/main/docs/live-binding.md).
 
 ## Compatibility
 
@@ -211,6 +215,6 @@ then publishes them to PyPI using trusted publishing in the `pypi` environment.
 
 ## Typed form contract
 
-The [form event contract](docs/form-events-v1.md) selects bounded input/change/
+The [form event contract](https://github.com/wispsy/spatial-ui/blob/main/docs/form-events-v1.md) selects bounded input/change/
 submit values, validation ownership and draft/conflict behavior for future form
 transports. The current development server remains a click transport.
